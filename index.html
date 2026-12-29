@@ -96,6 +96,7 @@
     background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:32px;
   }
   .feature + .feature{ margin-top:24px; }
+  .feature figure{ align-self:center; }
   .feature .meta{ margin-top:4px; }
   .feature .desc{ margin-top:16px; color:var(--ink-soft); }
   .tech{ margin-top:16px; font-size:14px; color:var(--ink-faint); }
@@ -141,6 +142,7 @@
     .feature{ gap:32px; }
   }
   @media (max-width:640px){
+    .wide{ display:none; }
     .wrap{ padding-left:20px; padding-right:20px; }
     .nav-inner{ padding-top:12px; padding-bottom:12px; }
     .nav-links{ gap:20px; }
@@ -194,7 +196,7 @@
       <div class="prose">
         <p>I'm an undergraduate student in AI &amp; Big Data at Woosong University.</p>
         <p>In 2026 I worked with Qisens on <strong>EasyMLOps</strong>, a tool for relabeling and retraining vision models. I then continued the research on my own and submitted a paper as first author.</p>
-        <p>In the same year I worked on <strong>aerial photo analysis</strong> and practiced <strong>flood segmentation on radar satellite images</strong>. This is the direction I want to take in graduate school.</p>
+        <p>In the same year I worked on <strong>aerial photo analysis</strong> and practiced <br class="wide"><strong>flood segmentation on radar satellite images</strong>. This is the direction I want to take in graduate school.</p>
         <p>Before that, I served as an English interpreter in the Korean Army's 17th Infantry Division. It is part of why I care about explaining technical work clearly.</p>
       </div>
     </section>
