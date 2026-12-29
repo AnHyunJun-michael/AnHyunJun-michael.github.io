@@ -61,6 +61,7 @@
   .who{ margin-top:12px; font-size:14px; color:var(--ink-faint); }
   .thesis{ margin-top:32px; font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.25; text-wrap:balance; }
   .hero-sub{ margin-top:16px; color:var(--ink-soft); }
+  .hero-sub + .hero-sub{ margin-top:12px; }
 
   /* detection-box corners, used on figures only */
   .boxed{ position:relative; padding:10px; }
@@ -80,8 +81,9 @@
   section.hero{ border-top:0; }
   h2{ font-family:var(--serif); font-weight:600; font-size:28px; line-height:1.25; color:var(--navy); margin-bottom:24px; }
   h3{ font-family:var(--serif); font-weight:600; font-size:22px; line-height:1.3; }
-  .prose{ max-width:64ch; color:var(--ink-soft); }
-  .prose p + p{ margin-top:16px; }
+  p, li, dd{ text-wrap:pretty; }
+  .prose{ max-width:60ch; color:var(--ink-soft); }
+  .prose p + p{ margin-top:20px; }
   .prose strong{ color:var(--ink); font-weight:600; }
   .interests{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
   .interests dt{ font-weight:600; margin-bottom:4px; }
@@ -90,7 +92,7 @@
   /* featured projects */
   .meta{ font-size:14px; color:var(--ink-faint); }
   .feature{
-    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,360px); gap:40px; align-items:center;
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,360px); gap:40px; align-items:start;
     background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:32px;
   }
   .feature + .feature{ margin-top:24px; }
@@ -98,23 +100,35 @@
   .feature .desc{ margin-top:16px; color:var(--ink-soft); }
   .tech{ margin-top:16px; font-size:14px; color:var(--ink-faint); }
   .links{ margin-top:16px; display:flex; flex-wrap:wrap; gap:4px 24px; font-weight:500; }
+  .lead{ margin-top:16px; color:var(--ink); }
+  .did{ margin-top:12px; display:grid; gap:8px; color:var(--ink-soft); }
+  .did li{ position:relative; padding-left:20px; }
+  .did li::before{ content:""; position:absolute; left:2px; top:11px; width:8px; height:2px; background:var(--teal); }
+  .paper{ margin-top:20px; padding-top:16px; border-top:1px solid var(--line); }
+  .paper .title{ font-weight:600; }
+  .paper .meta{ margin-top:4px; }
   .figures{ display:flex; gap:32px; margin-top:20px; }
   .figures dt{ font-size:14px; line-height:1.4; color:var(--ink-faint); }
   .figures dd{ font-size:28px; line-height:1.2; font-weight:500; font-variant-numeric:tabular-nums; }
 
   /* other projects */
   .others{ margin-top:16px; }
-  .others li{ display:grid; grid-template-columns:176px minmax(0,1fr); gap:4px 40px; padding:28px 0; border-bottom:1px solid var(--line); }
-  .others li:last-child{ border-bottom:0; padding-bottom:0; }
+  .others > li{ display:grid; grid-template-columns:176px minmax(0,1fr); gap:4px 40px; padding:28px 0; border-bottom:1px solid var(--line); }
+  .others > li:last-child{ border-bottom:0; padding-bottom:0; }
   .others .meta{ padding-top:4px; }
   .others .body{ max-width:64ch; }
-  .others .desc{ margin-top:8px; color:var(--ink-soft); }
+  .others .lead{ margin-top:8px; }
   .live{ display:block; color:var(--progress); font-weight:500; }
-  .links + .tech, .desc + .tech{ margin-top:8px; }
+  .others .tech{ margin-top:12px; }
   .others .links{ margin-top:8px; }
 
-  .creds{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 40px; color:var(--ink-soft); }
-  .creds strong{ color:var(--ink); font-weight:600; }
+  .nw{ white-space:nowrap; }
+  .cred{ display:grid; grid-template-columns:176px minmax(0,1fr); gap:12px 40px; }
+  .cred + .cred{ margin-top:32px; padding-top:32px; border-top:1px solid var(--line); }
+  .cred h3{ font-family:var(--sans); font-size:16px; line-height:26px; }
+  .cred ul{ display:grid; gap:12px; }
+  .cred li{ display:grid; grid-template-columns:72px minmax(0,1fr); gap:24px; color:var(--ink-soft); text-wrap:balance; }
+  .cred time{ font-size:14px; line-height:26px; color:var(--ink-faint); white-space:nowrap; }
   .contact{ display:flex; flex-wrap:wrap; gap:24px 56px; }
   .contact .meta{ margin-bottom:4px; }
   footer{ padding:32px 0 56px; border-top:1px solid var(--line); font-size:14px; color:var(--ink-faint); }
@@ -133,8 +147,9 @@
     h1{ font-size:40px; }
     section{ padding:44px 0; }
     .feature{ padding:24px 20px; }
-    .others li, .creds{ grid-template-columns:minmax(0,1fr); }
+    .others > li, .cred{ grid-template-columns:minmax(0,1fr); }
     .live{ display:inline; }
+    .cred li{ gap:16px; }
   }
 </style>
 </head>
@@ -159,11 +174,8 @@
         <h1>Hyun-Jun An</h1>
         <p class="who">Undergraduate student in AI &amp; Big Data, Woosong University</p>
         <p class="thesis">Improving satellite image segmentation with human feedback</p>
-        <p class="hero-sub">
-          I am interested in human-in-the-loop learning: finding where a segmentation model is
-          weak, correcting those labels, and retraining it. I started with industrial images and
-          want to extend this work to satellite data. Currently applying to graduate programs.
-        </p>
+        <p class="hero-sub">I am interested in human-in-the-loop learning: finding where a segmentation model is weak, correcting those labels, and retraining it.</p>
+        <p class="hero-sub">I have worked with industrial images and aerial photos, and want to extend this to satellite data. Currently applying to graduate programs.</p>
       </div>
       <figure>
         <div class="boxed">
@@ -180,19 +192,10 @@
     <section id="about">
       <h2>About</h2>
       <div class="prose">
-        <p>
-          I'm a final-year AI &amp; Big Data student at Woosong University. In 2026 I worked on
-          <strong>EasyMLOps</strong>, a labeling and retraining tool for YOLO models, with Qisens,
-          and finished a journal manuscript on a <strong>relabel-and-retrain workflow</strong> for
-          segmentation. I have also practiced <strong>flood segmentation on radar satellite
-          images</strong>, which is the direction I want to take in graduate school.
-        </p>
-        <p>
-          Before returning to coursework, I served as an English interpreter for the Korean
-          Army's 17th Infantry Division. That experience is
-          part of why I care about communicating technical work clearly, across languages and
-          audiences.
-        </p>
+        <p>I'm an undergraduate student in AI &amp; Big Data at Woosong University.</p>
+        <p>In 2026 I worked with Qisens on <strong>EasyMLOps</strong>, a tool for relabeling and retraining vision models. I then continued the research on my own and submitted a paper as first author.</p>
+        <p>In the same year I worked on <strong>aerial photo analysis</strong> and practiced <strong>flood segmentation on radar satellite images</strong>. This is the direction I want to take in graduate school.</p>
+        <p>Before that, I served as an English interpreter in the Korean Army's 17th Infantry Division. It is part of why I care about explaining technical work clearly.</p>
       </div>
     </section>
 
@@ -204,8 +207,8 @@
           <dd>Choosing which predictions a person should correct, so that each round of relabeling improves the model.</dd>
         </div>
         <div>
-          <dt>Remote sensing and Earth observation</dt>
-          <dd>Satellite images, where expert labels are costly and conditions change from one region to another.</dd>
+          <dt>Remote sensing</dt>
+          <dd>Satellite and aerial images, where expert labels are costly and conditions change from one region to another.</dd>
         </div>
         <div>
           <dt>Image segmentation</dt>
@@ -219,28 +222,45 @@
 
       <article class="feature">
         <div>
-          <h3>Relabel-and-retrain workflow for YOLO segmentation</h3>
-          <p class="meta">Journal manuscript, finished Dec 2026</p>
-          <p class="desc">A study of how to keep a segmentation model accurate: collect its low-confidence predictions, correct the labels, and train again. It grew out of my work on EasyMLOps. I wrote the manuscript.</p>
+          <h3>EasyMLOps</h3>
+          <p class="meta">Jan – Feb and Aug – Dec 2026, started with Qisens</p>
+          <p class="lead">A web tool to run a vision model, fix its labels, retrain it, and compare the results.</p>
+          <ul class="did">
+            <li>Fixed a bug that dropped one label coordinate at every retraining</li>
+            <li>Added a check that finds empty or broken label files before training</li>
+            <li>Added a gate that replaces the model only when the new one is better by a set margin</li>
+          </ul>
+          <p class="tech">The Qisens team designed the base framework.<br>Gradio, Ultralytics YOLO, JavaScript</p>
+          <p class="links"><a href="https://github.com/qisens/EasyMLOps-Gradio/tree/ahj" target="_blank" rel="noopener">View code</a></p>
         </div>
         <figure>
-          <div class="boxed"><svg viewBox="4 10 352 188" role="img" aria-label="Loop: predict on new images, pick low-confidence results, relabel them by hand, retrain the model" font-family="IBM Plex Sans, sans-serif">
-            <rect x="8" y="14" width="146" height="64" rx="4" fill="#f5f5f1" stroke="#c9c5ba" stroke-width="1.5"/><text x="81" y="42" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Predict</text><text x="81" y="62" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">new images</text><rect x="206" y="14" width="146" height="64" rx="4" fill="#f5f5f1" stroke="#c9c5ba" stroke-width="1.5"/><text x="279" y="42" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Pick</text><text x="279" y="62" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">low confidence</text><rect x="206" y="130" width="146" height="64" rx="4" fill="#e9f4f1" stroke="#1f9d88" stroke-width="1.5"/><text x="279" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Relabel</text><text x="279" y="178" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">by hand</text><rect x="8" y="130" width="146" height="64" rx="4" fill="#f5f5f1" stroke="#c9c5ba" stroke-width="1.5"/><text x="81" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Retrain</text><text x="81" y="178" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">the model</text>
+          <div class="boxed"><svg viewBox="4 10 352 188" role="img" aria-label="Loop: run the model, fix its labels by hand, retrain it, and replace the old model only if the new one is better" font-family="IBM Plex Sans, sans-serif">
+            <rect x="8" y="14" width="146" height="64" rx="4" fill="#f5f5f1" stroke="#c9c5ba" stroke-width="1.5"/><text x="81" y="42" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Run</text><text x="81" y="62" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">the model</text><rect x="206" y="14" width="146" height="64" rx="4" fill="#e9f4f1" stroke="#1f9d88" stroke-width="1.5"/><text x="279" y="42" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Relabel</text><text x="279" y="62" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">by hand</text><rect x="206" y="130" width="146" height="64" rx="4" fill="#f5f5f1" stroke="#c9c5ba" stroke-width="1.5"/><text x="279" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Retrain</text><text x="279" y="178" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">on fixed labels</text><rect x="8" y="130" width="146" height="64" rx="4" fill="#f5f5f1" stroke="#c9c5ba" stroke-width="1.5"/><text x="81" y="158" text-anchor="middle" font-size="15" font-weight="500" fill="#17191c">Compare</text><text x="81" y="178" text-anchor="middle" font-size="15" font-weight="400" fill="#62686e">replace if better</text>
             <g fill="none" stroke="#62686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M162 46h34m-7-6 7 6-7 6"/><path d="M279 86v34m-6-7 6 7 6-7"/><path d="M198 162h-34m7-6-7 6 7 6"/><path d="M81 122V88m-6 7 6-7 6 7"/></g>
           </svg></div>
+          <div class="paper">
+            <p class="meta">Paper</p>
+            <p class="title">EasyMLOps: A Lightweight Human-in-the-Loop MLOps Framework with Gated Model Deployment for Vision Models</p>
+            <p class="meta">First author<br>Submitted to JICCE in Dec 2026, under review</p>
+          </div>
         </figure>
       </article>
 
       <article class="feature">
         <div>
           <h3>Flood segmentation from radar satellite images</h3>
-          <p class="meta">Individual practice project, Sen1Floods11 dataset</p>
+          <p class="meta">2026, individual practice project</p>
           <dl class="figures">
             <div><dt>Test IoU</dt><dd>0.661</dd></div>
             <div><dt>IoU on unseen Bolivia flood</dt><dd>0.645</dd></div>
           </dl>
-          <p class="desc">A U-Net that marks flooded pixels in Sentinel-1 images, using 446 hand-labeled scenes. The Bolivia flood was held out of training. Includes a comparison of radar inputs and an error analysis.</p>
-          <p class="tech">U-Net, PyTorch, Sentinel-1 SAR</p>
+          <p class="lead">A U-Net that marks flooded pixels in Sentinel-1 radar images.</p>
+          <ul class="did">
+            <li>Used 446 hand-labeled images from the public Sen1Floods11 dataset</li>
+            <li>Kept the Bolivia flood out of training to test on a new region</li>
+            <li>Compared radar inputs and reviewed the worst errors</li>
+          </ul>
+          <p class="tech">PyTorch, U-Net, Sentinel-1 SAR</p>
           <p class="links"><a href="https://github.com/AnHyunJun-michael/sen1floods11-unet-sar" target="_blank" rel="noopener">View code</a></p>
         </div>
         <figure>
@@ -253,20 +273,17 @@
 
       <ul class="others">
         <li>
-          <p class="meta">Jan – Feb, Aug – Sep 2026</p>
-          <div class="body">
-            <h3>EasyMLOps-Gradio</h3>
-            <p class="desc">A browser tool for YOLO that covers labeling, training, inference and monitoring, and collects low-confidence predictions for relabeling. I contributed as a student, with Qisens. My work is on the <code>ahj</code> branch.</p>
-            <p class="tech">Gradio, Ultralytics YOLO</p>
-            <p class="links"><a href="https://github.com/qisens/EasyMLOps-Gradio/tree/ahj" target="_blank" rel="noopener">View code</a></p>
-          </div>
-        </li>
-        <li>
           <p class="meta">Mar – Jun 2026</p>
           <div class="body">
             <h3>Deep Part Interpreter</h3>
-            <p class="desc">Identifies printer parts from a single photo, across 40 part classes. Capstone with HP Printing Korea. I built the labeling-to-training pipeline and the detection model.</p>
-            <p class="tech">YOLO11, YOLO26, torchvision</p>
+            <p class="meta">Capstone with HP Printing Korea, 5-person team</p>
+            <p class="lead">Recognizes 40 types of printer parts from a photo.</p>
+            <ul class="did">
+              <li>Automated frame extraction, augmentation and labeling</li>
+              <li>Trained the detection model to 0.846 mAP50-95, tested on other segments of the same videos</li>
+              <li>Built the first version of the web demo</li>
+            </ul>
+            <p class="tech">YOLO11, YOLO26, FastAPI, Docker</p>
             <p class="links"><a href="https://github.com/snj0x03/PV-DP-HPPK" target="_blank" rel="noopener">Data pipeline code</a><a href="https://github.com/snj0x03/PV-ML-HPPK" target="_blank" rel="noopener">Model and web app code</a></p>
           </div>
         </li>
@@ -274,8 +291,13 @@
           <p class="meta">Jul 2026 – present <span class="live">In progress</span></p>
           <div class="body">
             <h3>MotionFit</h3>
-            <p class="desc">Billiards stroke analysis and coaching from a single camera, using 3D human pose and mesh recovery. Team project where I lead the full pipeline. The code is private.</p>
-            <p class="tech">MediaPipe, PyTorch</p>
+            <p class="meta">Lead of a 3-person team, private code</p>
+            <p class="lead">Analyzes videos of billiards strokes and gives feedback on posture.</p>
+            <ul class="did">
+              <li>Built the server alone, from the API to the database</li>
+              <li>Split the 50 to 120 second analysis into request, check and cancel steps, so the app does not have to wait</li>
+            </ul>
+            <p class="tech">FastAPI, PostgreSQL, MediaPipe</p>
           </div>
         </li>
       </ul>
@@ -283,14 +305,30 @@
 
     <section id="credentials">
       <h2>Credentials</h2>
-      <ul class="creds">
-        <li><strong>TOEIC</strong> 955</li>
-        <li><strong>ADSP</strong> (Data Analytics Semi-Professional)</li>
-        <li><strong>SQLD</strong> (SQL Developer)</li>
-        <li><strong>Engineer Information Processing</strong> (정보처리기사)</li>
-        <li><strong>Microsoft AI-901</strong> (Azure AI Fundamentals)</li>
-        <li><strong>U.S. 8th Army Commander's Commendation</strong> — 2024 Freedom Shield Exercise</li>
-      </ul>
+      <div class="cred">
+        <h3>Awards</h3>
+        <ul>
+            <li><time>Nov 2026</time> <span>1st prize, Woosong University AI·SW Startup Idea Contest</span></li>
+            <li><time>Jun 2026</time> <span>2nd prize, AI·SW Creative Convergence Contest, AI and Big Data track</span></li>
+            <li><time>Jun 2026</time> <span>Excellence Award, Woosong University AI Contest (Sol-AIM)</span></li>
+            <li><time>2024</time> <span>U.S. 8th Army Commander's Commendation, Freedom Shield exercise</span></li>
+        </ul>
+      </div>
+      <div class="cred">
+        <h3>Certificates</h3>
+        <ul>
+            <li><time>Dec 2026</time> <span>Engineer Information Processing <span class="nw">(정보처리기사)</span></span></li>
+            <li><time>Dec 2026</time> <span>Microsoft AI-901, Azure AI Fundamentals</span></li>
+            <li><time>Dec 2025</time> <span>SQLD, SQL Developer</span></li>
+            <li><time>Jun 2025</time> <span>ADSP, Data Analytics Semi-Professional</span></li>
+        </ul>
+      </div>
+      <div class="cred">
+        <h3>Language</h3>
+        <ul>
+            <li><time>Nov 2025</time> <span>TOEIC 955</span></li>
+        </ul>
+      </div>
     </section>
 
     <section id="contact">
@@ -298,7 +336,7 @@
       <div class="contact">
         <div><p class="meta">Email</p><a href="mailto:michaelanbmw@gmail.com">michaelanbmw@gmail.com</a></div>
         <div><p class="meta">GitHub</p><a href="https://github.com/AnHyunJun-michael" target="_blank" rel="noopener">AnHyunJun-michael</a></div>
-        <div><p class="meta">Location</p>Daejeon, South Korea</div>
+        <div><p class="meta">Location</p>South Korea</div>
       </div>
     </section>
 
